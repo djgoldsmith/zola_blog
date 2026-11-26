@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <!-- Optional: JetBrains Mono from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="terminal-header">
+      <div class="prompt-line">
+{#        <span class="user">guest@{{ config.title | slugify }}</span>:<span class="path">~{% if current_path %}{{ current_path }}{% else %}/{% endif %}</span>$ <span class="cursor">█</span>
+      </div> #}
+      <nav class="nav-links">
+        <a href="{{ config.base_url }}">/home</a>
+        <a href="{{ get_url(path='@/blog/_index.md') }}">/posts</a>
+        <!-- Add more links here later, e.g., /about or /projects -->
+      </nav>
+    </header>
+
+    <main>
+      {% block content %}{% endblock content %}
+    </main>
+
+    <footer class="terminal-footer">
+      <span>[EOF]</span>
+      <span>Built with Zola</span>
+    </footer>
+  </div>
+</body>
+</html>

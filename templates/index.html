@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="intro-box">
+    <p>{{ config.description | default(value="System online. Welcome to the log.") }}</p>
+  </section>
+
+  {% set blog = get_section(path="blog/_index.md") %}
+  <section class="post-list">
+    <div class="section-header">--- INDEX ({{ blog.pages | length }} entries) ---</div>
+    {% for page in blog.pages %}
+      <article class="post-item">
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+        <span class="separator">::</span>
+        <a href="{{ page.permalink }}" class="post-title">{{ page.title }}</a>
+      </article>
+    {% endfor %}
+  </section>
+
+  <p><a href="{{ get_url(path='@/blog/_index.md') }}">Posts</a>.</p>
+{% endblock content %}
+
+

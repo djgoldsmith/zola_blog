@@ -1,0 +1,49 @@
+@use "variables" as *;
+
+
+/*
+.theme-toggle {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--accent-alt);
+  font-family: $font-mono;
+  font-size: 0.85rem;
+  padding: 0.2rem 0.5rem;
+  margin-right: 2rem;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+*/
+
+.theme-toggle {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--accent-alt);
+  padding: 0.35rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  svg {
+    display: none;
+  }
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+// Show only the icon matching the active Catppuccin flavor
+[data-theme="mocha"] .theme-toggle svg[data-icon="mocha"],
+[data-theme="macchiato"] .theme-toggle svg[data-icon="macchiato"],
+[data-theme="frappe"] .theme-toggle svg[data-icon="frappe"],
+[data-theme="latte"] .theme-toggle svg[data-icon="latte"] {
+  display: block;
+}

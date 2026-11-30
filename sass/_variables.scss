@@ -1,0 +1,70 @@
+$bg: #0d1117;
+$bg-elevated: #161b22;
+$text: #c9d1d9;
+$text-muted: #8b949e;
+$accent: #39d353;
+$accent-alt: #58a6ff;
+$border: #30363d;
+
+//$font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+$container-max: 760px;
+
+// Catppuccin Palettes (using Mauve/Green accents)
+$themes: (
+  "mocha": (
+    "bg": #1e1e2e,
+    "bg-elevated": #181825,
+    "text": #cdd6f4,
+    "text-muted": #a6adc8,
+    "accent": #a6e3a1,      // Green
+    "accent-alt": #cba6f7,  // Mauve
+    "accent-dim": rgba(166, 227, 161, 0.12),
+    "border": #45475a
+  ),
+  "macchiato": (
+    "bg": #24273a,
+    "bg-elevated": #1e2030,
+    "text": #cad3f5,
+    "text-muted": #a5adcb,
+    "accent": #a6da95,      // Green
+    "accent-alt": #c6a0f6,  // Mauve
+    "accent-dim": rgba(166, 218, 149, 0.12),
+    "border": #494d64
+  ),
+  "frappe": (
+    "bg": #303446,
+    "bg-elevated": #292c3c,
+    "text": #c6d0f5,
+    "text-muted": #a5adce,
+    "accent": #a6d189,      // Green
+    "accent-alt": #ca9ee6,  // Mauve
+    "accent-dim": rgba(166, 209, 137, 0.12),
+    "border": #51576d
+  ),
+  "latte": (
+    "bg": #eff1f5,
+    "bg-elevated": #e6e9ef,
+    "text": #4c4f69,
+    "text-muted": #6c6f85,
+    "accent": #40a02b,      // Green
+    "accent-alt": #8839ef,  // Mauve
+    "accent-dim": rgba(64, 160, 43, 0.10),
+    "border": #bcc0cc
+  )
+);
+
+// Generate :root (default Mocha) and [data-theme="..."] rules
+@each $name, $palette in $themes {
+  $selector: if($name == "mocha", ":root, [data-theme='mocha']", "[data-theme='#{$name}']");
+  #{$selector} {
+    @each $key, $value in $palette {
+      --#{$key}: #{$value};
+    }
+  }
+}
+
+
+@mixin terminal-box($border-color: $border, $bg-color: $bg-elevated) {
+  border: 1px solid $border-color;
+  background: $bg-color;
+}

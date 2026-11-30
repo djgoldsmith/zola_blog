@@ -17,4 +17,26 @@
       {{ page.content | safe }}
     </div>
   </article>
+
+  
 {% endblock content %}
+
+
+  {% block mode_centre %}
+  <span>[POST]</span>
+  {% if page.taxonomies.tags %}
+    <span class="mode-tags">
+      {% for tag in page.taxonomies.tags %}
+      <a href="{{ get_taxonomy_url(kind='tags', name=tag) }}">#{{ tag }}</a>
+      {% if not loop.last %}
+      {% endif %}
+      {% endfor %}
+    </span>
+  {% endif %}
+  {% endblock mode_centre %}
+  
+  {% block mode_right %}
+  <span>{{ page.reading_time }}m read</span>
+  <span>{{ page.word_count }}w</span>
+  <span id="scroll-pct">TOP</span>
+  {% endblock mode_right%}

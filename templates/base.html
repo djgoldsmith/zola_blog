@@ -6,30 +6,148 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
   <!-- Optional: JetBrains Mono from Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+{#  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nerd-fonts-web@latest/nf-hack.min.css">
+#}
+
+  <script>
+    // Apply saved theme immediately before first paint
+    const savedTheme = localStorage.getItem('catppuccin-theme');
+    if (savedTheme) {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  </script>
+  
 </head>
+
+
 <body>
-  <div class="container">
-    <header class="terminal-header">
-      <div class="prompt-line">
-{#        <span class="user">guest@{{ config.title | slugify }}</span>:<span class="path">~{% if current_path %}{{ current_path }}{% else %}/{% endif %}</span>$ <span class="cursor">█</span>
-      </div> #}
+  
+  <header class="terminal-header">
+    <div class="header-inner">
       <nav class="nav-links">
         <a href="{{ config.base_url }}">/home</a>
         <a href="{{ get_url(path='@/blog/_index.md') }}">/posts</a>
         <!-- Add more links here later, e.g., /about or /projects -->
       </nav>
-    </header>
+    </div>
+    <button id="theme-btn" class="theme-toggle" title="Theme: Mocha" aria-label="Cycle Catppuccin theme">
+      <!-- Mocha (Moon) -->
+  <svg data-icon="mocha" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+  </svg>
+  <!-- Macchiato (Sparkles / Night) -->
+  <svg data-icon="macchiato" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+    <path d="M19 3v4"/><path d="M21 5h-4"/>
+  </svg>
+  <!-- Frappé (Coffee / Twilight) -->
+  <svg data-icon="frappe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+    <line x1="6" x2="6" y1="2" y2="4"/>
+    <line x1="10" x2="10" y1="2" y2="4"/>
+    <line x1="14" x2="14" y1="2" y2="4"/>
+  </svg>
+  <!-- Latte (Sun) -->
+  <svg data-icon="latte" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2v2"/><path d="M12 20v2"/>
+    <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
+    <path d="M2 12h2"/><path d="M20 12h2"/>
+    <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+  </svg>
+</button>
+    
+{#    <button id="theme-btn" class="theme-toggle" title="Cycle Catppuccin flavor">[theme: mocha]</button> #}
+  </header>
+
+
+  
+  <div class="container">
 
     <main>
       {% block content %}{% endblock content %}
     </main>
 
-    <footer class="terminal-footer">
-      <span>[EOF]</span>
-      <span>Built with Zola</span>
-    </footer>
+
   </div>
+
+<footer class="terminal-footer">
+    <div class="footer-inner">
+      <div class="prompt-line">
+        <span class="user">guest@{{ config.title | slugify }}</span>:<span class="path">~{% if current_path %}{{ current_path }}{% else %}/{% endif %}</span>$ <span class="cursor">█</span>
+      </div>
+
+      <div class="mode-centre">
+        {% block mode_centre %}
+          <span>[INDEX]</span>
+        {% endblock mode_centre %}
+      </div>
+      
+      <div class="mode-right">
+        {% block mode_right %}
+          <span>[EOF]</span>
+          <span>Built with Zola</span>
+        {% endblock mode_right %}
+      </div>
+    </div>
+  </footer>
+  
+  
 </body>
+
+<!-- Status Script -->
+<script>
+    const scrollEl = document.getElementById('scroll-pct');
+    if (scrollEl) {
+      const updateScroll = () => {
+        const doc = document.documentElement;
+        const scrollable = doc.scrollHeight - doc.clientHeight;
+        if (scrollable <= 0) {
+          scrollEl.textContent = '100%';
+          return;
+        }
+        const ratio = window.scrollY / scrollable;
+        if (ratio <= 0.01) {
+          scrollEl.textContent = 'TOP';
+        } else if (ratio >= 0.99) {
+          scrollEl.textContent = 'BOT';
+        } else {
+          scrollEl.textContent = `${Math.round(ratio * 100)}%`;
+        }
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+    }
+</script>
+
+
+
+<script>
+    const themes = ['mocha', 'macchiato', 'frappe', 'latte'];
+    const btn = document.getElementById('theme-btn');
+    const root = document.documentElement;
+
+    function updateButtonLabel(theme) {
+        const label = theme.charAt(0).toUpperCase() + theme.slice(1);
+        btn.title = `Theme: ${label} (click to switch)`;
+    }
+  /*
+    function updateButtonLabel(theme) {
+      btn.textContent = `[theme: ${theme}]`;
+    }
+*/
+    // Sync button label on load
+    updateButtonLabel(root.getAttribute('data-theme') || 'mocha');
+
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme') || 'mocha';
+      const next = themes[(themes.indexOf(current) + 1) % themes.length];
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('catppuccin-theme', next);
+      updateButtonLabel(next);
+    });
+</script>
+
 </html>

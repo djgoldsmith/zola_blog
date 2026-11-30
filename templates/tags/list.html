@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Tags | {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <section class="intro-box">
+    <p>Indexed tags across all posts.</p>
+  </section>
+
+  <section class="post-list">
+    <div class="section-header">--- TAGS ({{ terms | length }} total) ---</div>
+    {% for term in terms %}
+      <article class="post-item">
+        <span class="separator">#</span>
+        <a href="{{ term.permalink }}" class="post-title">{{ term.name }}</a>
+        <span class="separator">::</span>
+        <span>{{ term.pages | length }} post{% if term.pages | length != 1 %}s{% endif %}</span>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock content %}
+
+{% block mode_centre %}
+  <span>[TAGS]</span>
+{% endblock mode_centre %}

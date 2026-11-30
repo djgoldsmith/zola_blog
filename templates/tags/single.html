@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}#{{ term.name }} | {{ config.title }}{% endblock title %}
+
+{% block content %}
+  <section class="intro-box">
+    <p>Showing posts tagged with <strong>#{{ term.name }}</strong>.</p>
+  </section>
+
+  <section class="post-list">
+    <div class="section-header">--- TAG: {{ term.name | upper }} ({{ term.pages | length }} entries) ---</div>
+    {% for page in term.pages %}
+      <article class="post-item">
+        <time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time>
+        <span class="separator">::</span>
+        <a href="{{ page.permalink }}" class="post-title">{{ page.title }}</a>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock content %}
+
+{% block mode_centre %}
+  <span>[TAG:{{ term.name | upper }}]</span>
+{% endblock mode_centre %}
